@@ -1,7 +1,7 @@
 name: NOVA Hospital - Build and Test Windows Setup
 on:
   push:
-    branches: [main, feature/royallab-full-migration-20261111, feature/nova-unified-pharmacy-pricing-20261117, feature/nova-lab-print-hardfix-20261117]
+    branches: [main, feature/royallab-full-migration-20261111, feature/nova-unified-pharmacy-pricing-20261117, feature/nova-lab-print-hardfix-20261117, fix/nova-lab-reference-signature-20261207]
     paths:
       - 'NOVA_Hospital_GitHub_Ready_Source.zip'
       - '.github/workflows/nova_build.yml'
@@ -109,6 +109,7 @@ on:
       - '.github/ci/royallab_lab_print_patch.py'
       - '.github/ci/royallab_lab_a4_css_patch.py'
       - '.github/ci/nova_lab_portrait_frame_patch.py'
+      - '.github/ci/nova_lab_reference_signature_patch.py'
       - '.github/ci/nova_lab_portrait_print.css'
       - 'tests/test_nova_lab_portrait_frame.py'
       - 'tests/test_royallab_lab_a4_css_patch.py'
@@ -625,6 +626,17 @@ jobs:
           $source = $lines -join "`r`n"
           Set-Content -LiteralPath $script -Value $source -Encoding utf8
           Write-Host 'ROYALLAB_PYINSTALLER_DATA_INCLUDED'
+      - name: Apply only multiline lab references and handwritten signature
+        shell: pwsh
+        run: |
+          python .github/ci/nova_lab_reference_signature_patch.py
+          if ($LASTEXITCODE -ne 0) { throw 'Lab-only reference/signature patch rejected; installer blocked' }
+          python -m py_compile hospital/core.py hospital/lab.py
+          if ($LASTEXITCODE -ne 0) { throw 'Lab reference API syntax invalid; installer blocked' }
+          node --check hospital/static/app.js
+          if ($LASTEXITCODE -ne 0) { throw 'Lab reference/signature JS invalid; installer blocked' }
+          python -m unittest discover -s tests -p 'test_nova_lab_portrait_frame.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'Existing lab print regression failed; installer blocked' }
       - name: Build Windows installer freshly from fully patched source (no cached executable)
         shell: pwsh
         run: |
