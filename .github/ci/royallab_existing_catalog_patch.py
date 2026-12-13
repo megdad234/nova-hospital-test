@@ -28,7 +28,7 @@ def init(c, *args, **kwargs):
     if _source is None:
         raise RuntimeError("Royal Lab source missing; refusing old NOVA catalogue")
     _library = _royal_json.loads(_source.read_text(encoding="utf-8-sig"))
-    _replace(c, _library, approved=True)
+    _replace(c, _library, approved=True, local_dec13=True)
     from hospital.nova_lab_local_tests import restore_active as _nova_local_restore
     _nova_local_restore(c)
     return result
@@ -46,6 +46,8 @@ def save_values(c,actor,data):
     _typhoid_validate(c,data)
     from hospital.royallab_nova_ptinr_photo_reconciliation import validate_save_payload as _ptinr_validate
     _ptinr_validate(c,data)
+    from hospital.nova_lab_dec13_overrides import validate as _dec13_validate
+    _dec13_validate(c,data)
     return _original_nova_local_save_values(c,actor,data)
 '''
 
