@@ -130,7 +130,7 @@ def patch_inventory(s):
 def apply(root):
     root=Path(root)
     paths={'pharmacy/app.py':patch_backend,'pharmacy/static/app.js':patch_ui,
-           'pharmacy/static/nova_inventory_dashboard.js':patch_inventory}
+           'pharmacy/static/ux_v14.js':patch_inventory}
     changed={}
     for name,patch in paths.items():
         path=root/name
