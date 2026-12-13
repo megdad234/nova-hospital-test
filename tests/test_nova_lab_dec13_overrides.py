@@ -15,7 +15,7 @@ class Dec13LabTests(unittest.TestCase):
         with sqlite3.connect(":memory:") as db:
             db.executescript("""
             CREATE TABLE hospital_lab_tests(id INTEGER PRIMARY KEY,code TEXT UNIQUE,name TEXT,active INTEGER DEFAULT 1,price INTEGER DEFAULT 0);
-            CREATE TABLE hospital_lab_parameters(id INTEGER PRIMARY KEY,test_id INTEGER,code TEXT,name TEXT,unit TEXT,active INTEGER DEFAULT 1,sort_order INTEGER DEFAULT 0,UNIQUE(test_id,code));
+            CREATE TABLE hospital_lab_parameters(id INTEGER PRIMARY KEY,test_id INTEGER,code TEXT,name TEXT,unit TEXT,active INTEGER DEFAULT 1,sort_order INTEGER DEFAULT 0,reference_all TEXT DEFAULT '',reference_male TEXT DEFAULT '',reference_female TEXT DEFAULT '',UNIQUE(test_id,code));
             CREATE TABLE hospital_order_items(id INTEGER PRIMARY KEY,test_id INTEGER,order_id INTEGER,result_status TEXT DEFAULT 'pending',result_version INTEGER DEFAULT 0,result_text TEXT DEFAULT '');
             CREATE TABLE hospital_lab_lines(id INTEGER PRIMARY KEY,item_id INTEGER,parameter_id INTEGER,code TEXT,name TEXT,unit TEXT DEFAULT '',reference_range TEXT DEFAULT '',value TEXT DEFAULT '',UNIQUE(item_id,code));
             CREATE TABLE hospital_lab_revisions(id INTEGER PRIMARY KEY,item_id INTEGER);
