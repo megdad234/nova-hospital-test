@@ -17,7 +17,7 @@ def init(c):
         updated=module.patch(original)
         self.assertIn("ROYALLAB_EXISTING_CATALOG_REPLACEMENT",updated)
         self.assertIn("result = _original_nova_lab_init(c, *args, **kwargs)",updated)
-        self.assertIn("_replace(c, _library, approved=True)",updated)
+        self.assertIn("_replace(c, _library, approved=True, local_dec13=True)",updated)
         self.assertNotIn("static/app.js",updated)
         compile(updated,"lab.py","exec")
         with self.assertRaises(ValueError):
