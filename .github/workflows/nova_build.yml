@@ -1,7 +1,7 @@
 name: NOVA Hospital - Build and Test Windows Setup
 on:
   push:
-    branches: [main, feature/royallab-full-migration-20261111, feature/nova-unified-pharmacy-pricing-20261117, feature/nova-lab-print-hardfix-20261117, fix/nova-lab-reference-signature-20261207]
+    branches: [main, feature/royallab-full-migration-20261111, feature/nova-unified-pharmacy-pricing-20261117, feature/nova-lab-print-hardfix-20261117, fix/nova-lab-reference-signature-20261207, fix/nova-lab-species-aso-print-20261213]
     paths:
       - 'NOVA_Hospital_GitHub_Ready_Source.zip'
       - '.github/workflows/nova_build.yml'
@@ -185,6 +185,8 @@ on:
       - 'tests/test_nova_lab_queue_patch.py'
       - '.github/ci/royallab_actual_nova_schema_gate.py'
       - 'tests/test_royallab_existing_catalog_patch.py'
+      - 'hospital/nova_lab_dec13_overrides.py'
+      - 'tests/test_nova_lab_dec13_overrides.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -637,6 +639,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Lab reference/signature JS invalid; installer blocked' }
           python -m unittest discover -s tests -p 'test_nova_lab_portrait_frame.py' -v
           if ($LASTEXITCODE -ne 0) { throw 'Existing lab print regression failed; installer blocked' }
+      - name: Verify Dec 13 lab species, exact ASO and right-margin fixes on pinned source
+        shell: pwsh
+        run: |
+          python -m py_compile hospital/nova_lab_dec13_overrides.py hospital/royallab_existing_catalog_replacement.py hospital/royallab_nova_ict_malaria_reconciliation.py hospital/lab.py
+          if ($LASTEXITCODE -ne 0) { throw 'Dec 13 lab source syntax invalid; installer blocked' }
+          python -m unittest discover -s tests -p 'test_nova_lab_dec13_overrides.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'Dec 13 lab regression failed; installer blocked' }
       - name: Build Windows installer freshly from fully patched source (no cached executable)
         shell: pwsh
         run: |
