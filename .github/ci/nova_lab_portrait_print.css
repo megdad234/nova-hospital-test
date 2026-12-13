@@ -1,7 +1,7 @@
 /* Standalone LAB report document only. Never loaded by pharmacy, invoices,
    hospital normal pages or thermal receipts. Important: @page must be
    UNNAMED and global in the isolated print document. */
-@page { size: A4 portrait; margin: 11mm 12mm 12mm; }
+@page { size: A4 portrait; margin: 11mm 20mm 12mm 12mm; }
 html, body { margin:0!important; padding:0!important; min-width:0!important;
   max-width:100%!important; width:auto!important; background:white!important;
   overflow:visible!important; color:#17372e; direction:rtl;
