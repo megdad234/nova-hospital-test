@@ -187,6 +187,8 @@ on:
       - 'tests/test_royallab_existing_catalog_patch.py'
       - 'hospital/nova_lab_dec13_overrides.py'
       - 'tests/test_nova_lab_dec13_overrides.py'
+      - '.github/ci/nova_return_disposition_patch.py'
+      - 'pharmacy/tests/test_nova_return_disposition.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -646,6 +648,20 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Dec 13 lab source syntax invalid; installer blocked' }
           python -m unittest discover -s tests -p 'test_nova_lab_dec13_overrides.py' -v
           if ($LASTEXITCODE -ne 0) { throw 'Dec 13 lab regression failed; installer blocked' }
+      - name: Apply and verify narrowly scoped pharmacy return disposition and release
+        shell: pwsh
+        run: |
+          python .github/ci/nova_return_disposition_patch.py
+          if ($LASTEXITCODE -ne 0) { throw 'Pharmacy return patch rejected; installer blocked' }
+          python -m py_compile pharmacy/app.py
+          if ($LASTEXITCODE -ne 0) { throw 'Pharmacy return Python invalid; installer blocked' }
+          node --check pharmacy/static/app.js
+          if ($LASTEXITCODE -ne 0) { throw 'Pharmacy return JS invalid; installer blocked' }
+          node --check pharmacy/static/ux_v14.js
+          if ($LASTEXITCODE -ne 0) { throw 'Pharmacy inventory JS invalid; installer blocked' }
+          $env:PYTHONPATH = 'pharmacy;.'
+          python -m unittest -v pharmacy.tests.test_nova_return_disposition
+          if ($LASTEXITCODE -ne 0) { throw 'Return stock/ledger regression failed; installer blocked' }
       - name: Build Windows installer freshly from fully patched source (no cached executable)
         shell: pwsh
         run: |
