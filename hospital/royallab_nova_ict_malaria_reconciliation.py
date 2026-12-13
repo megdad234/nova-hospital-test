@@ -226,7 +226,7 @@ def validate_save_payload(c,data):
             WHERE item_id=? AND id=?""",(item_id,entry["line_id"])).fetchone()
         if not row:
             raise ValueError("Result line does not belong to this ICT malaria order")
-        if row[0]!="RESULT" and row[0]!=PARAM_CODE:
+        if row[0] not in ("RESULT",PARAM_CODE,"NOVA_LOCAL_MALARIA_PF","NOVA_LOCAL_MALARIA_PV"):
             raise ValueError("Unknown malaria ICT result parameter")
         if row[0]=="RESULT":
             if str(row[1] or "").strip():
