@@ -73,7 +73,7 @@ def replacement_plan(conn, library):
             "will_delete_patient_data": False,
             "will_modify_printing": False}
 
-def replace_catalog(conn, library, *, approved=False):
+def replace_catalog(conn, library, *, approved=False, local_dec13=False):
     """Explicit opt-in only; atomic transaction; preserve old rows for old orders.
 
     Hides old catalogue rows using active=0. Reuses original NOVA tables so
@@ -114,6 +114,8 @@ def replace_catalog(conn, library, *, approved=False):
             numeric_ranges_json TEXT NOT NULL,
             text_ranges_json TEXT NOT NULL
         )""")
+        from hospital import nova_lab_dec13_overrides as dec13
+        local_count = dec13.prepare(conn) if local_dec13 else 0
         # NO executescript() inside the SAVEPOINT: SQLite would commit it.
         for statement in DEPARTMENT_SCHEMA.split(";"):
             if statement.strip():
@@ -257,7 +259,7 @@ def replace_catalog(conn, library, *, approved=False):
             "SELECT COUNT(*) FROM hospital_lab_tests WHERE active=1 AND code NOT LIKE 'ROYAL-%'").fetchone()[0]
         if active_legacy:
             raise RuntimeError("Legacy NOVA tests still active after replacement")
-        expected_parameters = sum(len(t["fields"]) for t in plan["tests"]) + photo_gtt_fields
+        expected_parameters = sum(len(t["fields"]) for t in plan["tests"]) + photo_gtt_fields + local_count
         actual_metadata = conn.execute(
             "SELECT COUNT(*) FROM royal_lab_nova_parameter_metadata").fetchone()[0]
         if actual_metadata != expected_parameters:
@@ -270,6 +272,8 @@ def replace_catalog(conn, library, *, approved=False):
 """).fetchone()[0]
         if missing_metadata:
             raise RuntimeError("Royal Lab NOVA parameters missing result metadata")
+        if local_dec13:
+            dec13.apply(conn, plan["tests"], params_schema)
         conn.execute("RELEASE SAVEPOINT royal_catalog_replacement")
     except BaseException:
         conn.execute("ROLLBACK TO SAVEPOINT royal_catalog_replacement")
