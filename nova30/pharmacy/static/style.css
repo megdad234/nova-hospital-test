@@ -1,0 +1,519 @@
+:root{--bg:#f4f7f6;--surface:#fff;--line:#e1e8e5;--ink:#1b302c;--muted:#6e817b;--green:#096b5e;--mint:#dff5ee;--nav:#103f39;--shadow:0 6px 25px rgba(16,55,50,.045);--red:#b72f4e;--yellow:#9d6312}*{box-sizing:border-box}html{font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:14px}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}h1,h2,h3,p{margin-top:0}h1{font-size:22px;margin-bottom:2px}h2{font-size:17px}h3{font-size:14px}small,.muted{color:var(--muted)}[hidden]{display:none!important}#shell{display:flex;min-height:100vh}.sidebar{width:242px;min-width:242px;background:var(--nav);color:#d5ece6;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh;overflow-y:auto}.brand{display:flex;gap:11px;align-items:center;padding:25px 16px 28px}.brand strong{color:#fff;display:block}.brand small{display:block;color:#9fc0b7;font-size:11px;margin-top:3px}.brand-icon,.logo-icon{background:#0b7b6a;border-radius:12px;color:white;font-size:25px;display:flex;align-items:center;justify-content:center;width:42px;height:42px}.side-label{font-size:11px;color:#87ada3;padding:4px 19px 9px}.sidebar nav{display:grid;gap:3px;padding:2px 10px 15px}.sidebar nav button{background:none;color:#c7e4dc;text-align:right;border:0;padding:11px 12px;display:flex;gap:12px;align-items:center;border-radius:10px;width:100%}.sidebar nav button:hover{background:#25554e}.sidebar nav button.active{background:#e0f5ec;color:#0b6054;font-weight:700}.sidebar-bottom{margin-top:auto;padding:17px;font-size:11px;color:#a5d0c2;border-top:1px solid #35625a}.online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3de5a2;margin-left:6px}.main{min-width:0;flex:1;padding:0 25px 35px}.topbar{height:85px;display:flex;justify-content:space-between;align-items:center;gap:15px}.topactions{display:flex;align-items:center;gap:9px}.time{color:var(--muted);font-size:12px}.pill,.tag{border-radius:25px;background:#e6f1ed;color:#236558;padding:5px 10px;font-size:11px}.tag.warn{background:#fff4df;color:#986019}.tag.bad{background:#fae7ec;color:#ba3150}.tag.good{background:#e5f7ec;color:#136a42}#banner{background:#fff8e8;border:1px solid #f1dea6;color:#7d5b13;padding:11px 15px;border-radius:10px;margin-bottom:18px;font-size:12px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.card,.panel{background:white;border:1px solid #e7edeb;border-radius:15px;box-shadow:var(--shadow)}.card{padding:20px}.card small{display:block;font-size:12px}.card strong{display:block;font-size:22px;margin:8px 0}.card .icon{color:#139a7e}.panel{margin-bottom:15px;padding:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px}.panel-head h2{margin:0}.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.btn{background:var(--green);color:#fff;border:1px solid var(--green);padding:10px 15px;border-radius:9px;font-weight:600;transition:.15s;white-space:nowrap}.btn:hover{filter:brightness(.94)}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.outline{background:#fff;color:#1e5147;border-color:#ceded8}.btn.soft{background:#e8f5f0;color:#166b5d;border-color:#d3e9df}.btn.danger{background:#fff;color:#b62a45;border-color:#e9c5ce}.btn.small{font-size:12px;padding:7px 10px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-size:12px;color:#526c64;font-weight:600}.field input,.field select,.field textarea,input.control,select.control{width:100%;border:1px solid #dbe4df;border-radius:9px;padding:10px 11px;background:white;color:var(--ink);outline-color:#6ec4ae;min-width:0}.field input:focus,.field select:focus{border-color:#138877}.muted-note{color:#75867d;font-size:12px;margin:6px 0}.tablewrap{overflow:auto;max-width:100%}table{border-collapse:collapse;min-width:660px;width:100%;text-align:right}th,td{padding:11px 10px;border-bottom:1px solid #e8eeea;font-size:12px;vertical-align:middle}th{background:#f8fbf9;color:#6c8078;font-weight:600;white-space:nowrap}td strong{font-size:13px}tr:last-child td{border-bottom:none}.tablewrap input,.tablewrap select{max-width:145px;min-width:80px;padding:7px;border:1px solid #dce5e1;border-radius:7px}.split{display:flex;justify-content:space-between;align-items:center;gap:15px}.total{font-size:22px;font-weight:800;color:#0b705f}.line{border-bottom:1px solid #e9efeb;padding:11px 0;display:flex;align-items:center;gap:13px;justify-content:space-between}.line:last-child{border:0}.divider{height:1px;background:#e7edea;margin:14px 0}.help{background:#eff8f5;color:#33695d;padding:12px 14px;border-radius:9px;line-height:1.8;font-size:12px}.warnbox{background:#fff3e8;color:#965b27;border-radius:9px;padding:12px;font-size:12px}.salearea{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(355px,.75fr);gap:14px}.sale-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-height:560px;overflow:auto}.product-card{background:#fbfdfc;border:1px solid #dfe9e5;padding:15px;border-radius:12px;text-align:right;min-height:104px;display:flex;flex-direction:column;gap:8px}.product-card:hover{border-color:#68b8a2;background:#f0faf6}.product-card:disabled{opacity:.55}.product-card b{line-height:1.5}.product-card small{font-size:11px}.product-card strong{font-size:16px;color:#086b5d;margin-top:auto}.cartitem{display:flex;gap:9px;align-items:center;justify-content:space-between;border-bottom:1px solid #e9efec;padding:10px 0}.qtybar{display:flex;gap:6px;align-items:center}.qtybar button{background:#edf6f2;border:0;border-radius:6px;width:28px;height:28px}.pay-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.pay-buttons button{border:1px solid #d7e6df;background:#fff;padding:10px 3px;border-radius:8px;color:#39675b}.pay-buttons button.selected{background:#d7f3e8;border-color:#0e816a;color:#075946;font-weight:bold}.selection{border:1px solid #cde4db;background:#f2faf6;padding:10px;border-radius:9px;margin-bottom:10px}.empty{text-align:center;color:#90a199;padding:24px 10px}.auth-panel{min-height:100vh;display:grid;place-items:center;background:linear-gradient(130deg,#e9f6f1,#f4f7f5)}.login-card{background:white;max-width:425px;width:calc(100vw - 36px);padding:32px;border-radius:18px;box-shadow:0 16px 45px rgba(12,58,45,.12)}.login-card .logo-icon{margin-bottom:14px}.login-card .field{margin:12px 0}.login-card .btn{width:100%;margin-top:10px}.subnote{font-size:11px;color:#81918a;margin:20px 0 0}.modal-backdrop{position:fixed;inset:0;background:#102e2980;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px}.modal-window{background:white;border-radius:16px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:20px}.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6ede8;margin-bottom:14px}.icon-button{font-size:27px;background:none;border:0}.toast{position:fixed;z-index:50;left:20px;bottom:22px;background:#123e36;color:white;padding:12px 18px;border-radius:9px;box-shadow:0 8px 30px #0003;max-width:500px}.error-msg{color:#b82d4a;font-size:12px;margin-top:10px}.text-right{text-align:right}.text-left{text-align:left}.section{margin-top:15px}.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick-grid button{text-align:right;display:flex;flex-direction:column;gap:10px;padding:19px;border:1px solid #e3eae6;background:#fbfefd;border-radius:12px;color:#185b4d}.quick-grid button b{font-size:15px}.quick-grid button span{color:#728f84;font-size:11px}.nowrap{white-space:nowrap}@media(max-width:1150px){.cards{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,1fr)}.sale-catalog{grid-template-columns:repeat(2,1fr)}.sidebar{width:205px;min-width:205px}}@media(max-width:800px){.sidebar{width:65px;min-width:65px}.brand{padding:13px}.brand>div:not(.brand-icon){display:none}.sidebar nav button{font-size:0;justify-content:center}.sidebar nav button span{font-size:20px}.side-label,.sidebar-bottom{display:none}.main{padding:0 12px 25px}.topbar{height:auto;min-height:77px;flex-wrap:wrap;padding:11px 0}.time{display:none}.salearea,.grid2,.grid3{grid-template-columns:1fr}.sale-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media print{.sidebar,.topbar,#banner,.actions,.btn,.pay-buttons,.sidebar-bottom{display:none!important}.main{padding:0!important}.panel,.card{box-shadow:none;break-inside:avoid}.salearea{display:block}body{background:white}#content{font-size:12px}}
+
+/* Print receipt as a focused document, without the application behind it. */
+@media print {
+ body.printing-receipt #shell,body.printing-receipt #auth,body.printing-receipt #notify {display:none!important}
+ body.printing-receipt #modal {position:static!important;display:block!important;background:white!important;padding:0!important;inset:auto!important}
+ body.printing-receipt #modal .modal-window {width:100%!important;max-width:none!important;max-height:none!important;box-shadow:none!important;border:0!important;overflow:visible!important;padding:0!important}
+ body.printing-receipt #modal .modal-head, body.printing-receipt #modal button {display:none!important}
+ body.printing-receipt #printable {display:block!important;position:static!important;margin:0 auto;max-width:100%;font-size:11pt;direction:rtl;color:black!important}
+ body.printing-receipt #printable table{width:100%;border-collapse:collapse}
+ body.printing-receipt #printable th,body.printing-receipt #printable td{border:1px solid #ccc;padding:4px}
+}
+
+/* Thermal receipt paper rendering (browser print dialog still selects actual printer). */
+@media print {
+  body.printing-receipt.paper-thermal80 #printable {width:72mm!important;max-width:72mm!important;margin:0 auto!important;font-size:9pt!important}
+  body.printing-receipt.paper-thermal58 #printable {width:50mm!important;max-width:50mm!important;margin:0 auto!important;font-size:8pt!important}
+  body.printing-receipt.paper-a4 #printable {width:180mm!important;max-width:180mm!important;margin:0 auto!important;font-size:11pt!important}
+  body.printing-receipt #printable th,body.printing-receipt #printable td {overflow-wrap:anywhere}
+}
+
+/* NAWA workstation: optimize 1366x768 and 1920x1080 checkout displays. */
+:root{--nav:#132c41;--green:#087f88;--shadow:0 3px 14px rgba(13,37,48,.045)}
+.sidebar{width:208px;min-width:208px;background:linear-gradient(180deg,#11283e,#163044)}
+.sidebar nav{gap:1px;padding:0 8px 12px}.sidebar nav button{padding:8px 11px;font-size:12px}
+.sidebar nav button.active{background:#dfedf5;color:#0a4c73}
+.main{padding:0 16px 22px}
+.topbar{height:66px}
+.panel{padding:13px 14px;margin-bottom:12px}
+.panel-head{margin-bottom:11px}
+#page-title{font-size:21px}
+.salearea{grid-template-columns:minmax(0,1.85fr) minmax(225px,.66fr);gap:10px;align-items:start}
+.salearea>.panel:first-child{grid-column:2;grid-row:1;min-width:0;padding:12px}
+.salearea>.panel:nth-child(2){grid-column:1;grid-row:1;min-width:0;min-height:min(675px,calc(100vh - 118px));display:flex;flex-direction:column}
+.salearea>.panel:first-child .panel-head h2{font-size:15px}
+.salearea>.panel:first-child .panel-head .tag{display:none}
+.salearea .sale-catalog{grid-template-columns:1fr;max-height:calc(100vh - 256px);min-height:220px;gap:5px}
+.salearea .product-card{min-height:63px;padding:9px;gap:3px;border-radius:8px;box-shadow:none}
+.salearea .product-card b{font-size:12px}
+.salearea .product-card strong{font-size:14px;margin:0}
+.salearea .product-card small,.salearea .product-card .tag{font-size:10px}
+.salearea .panel .muted-note{margin:5px 0}
+.salearea .cartitem{padding:8px 4px;gap:8px}
+.salearea .cartitem strong{font-size:13px}
+.salearea .qtybar button{min-width:28px}
+.salearea .total{font-size:27px}
+.salearea .pay-buttons{margin:7px 0;gap:5px}
+.salearea .pay-buttons button{padding:9px 2px}
+.salearea .panel:nth-child(2)>.section:last-of-type{margin-top:10px}
+.salearea .panel:nth-child(2)>div.section:has(button[onclick="confirmSale()"]){position:sticky;bottom:0;background:#fff;padding-top:10px;padding-bottom:4px;box-shadow:0 -8px 12px -12px #0004}
+.finance-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.finance-kpis .card{padding:14px}.finance-kpis strong{font-size:21px}
+.toolbar-panel{background:linear-gradient(115deg,#f0fafc,#fff)}
+.brand-logo{width:44px;height:44px;object-fit:contain;border-radius:12px;background:white;padding:3px;flex:none}
+.auth-panel .brand-logo{width:70px;height:70px;margin:auto auto 14px}
+@media(max-width:1190px){.sidebar{width:175px;min-width:175px}.salearea{grid-template-columns:minmax(0,1.9fr) minmax(190px,.6fr)}.finance-kpis{grid-template-columns:repeat(2,1fr)}.salearea .product-card small{display:none}}
+@media(max-width:840px){.sidebar{width:62px;min-width:62px}.salearea{grid-template-columns:minmax(0,1fr)}.salearea>.panel:nth-child(2){grid-column:1;grid-row:1;min-height:0}.salearea>.panel:first-child{grid-column:1;grid-row:2}.salearea .sale-catalog{grid-template-columns:repeat(2,minmax(0,1fr));max-height:260px}.finance-kpis{grid-template-columns:repeat(2,1fr)}}
+@media print{.finance-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* NAWA hospital suite · pharmacy module · dense laptop checkout */
+@media (min-width: 841px) {
+ .salearea>.panel:nth-child(2){min-height:0;height:calc(100vh - 105px);max-height:calc(100vh - 105px);overflow-y:auto;overscroll-behavior:contain}
+ .salearea>.panel:first-child{max-height:calc(100vh - 105px);overflow:hidden;display:flex;flex-direction:column}
+ .salearea .sale-catalog{min-height:0;max-height:none;overflow-y:auto;flex:1;align-content:start}
+ .salearea>.panel:nth-child(2) .sale-cart-list{min-height:64px;max-height:clamp(105px,27vh,260px);overflow:auto;scrollbar-width:thin;border-bottom:1px solid #e4eceb}
+ .salearea>.panel:nth-child(2) .sale-cart-list .cartitem:last-child{border-bottom:0}
+ .salearea .panel:nth-child(2)>div.section:has(button[onclick="confirmSale()"]){position:sticky;bottom:-14px;margin-top:auto;padding:12px 0 8px;z-index:2;border-top:1px solid #e2eaea;box-shadow:0 -8px 20px rgba(13,37,48,.06);background:#fff}
+ .salearea .product-card{min-height:58px}
+ .salearea>.panel:first-child .muted-note{font-size:10px;line-height:1.3}
+ .sidebar{overflow-y:auto;scrollbar-width:thin}
+}
+@media (max-height: 720px) and (min-width:841px){
+ .salearea>.panel:nth-child(2){height:calc(100vh - 95px);max-height:calc(100vh - 95px)}
+ .salearea>.panel:first-child{max-height:calc(100vh - 95px)}
+ .salearea>.panel:nth-child(2) .sale-cart-list{max-height:110px}
+ .salearea .panel .muted-note{margin:3px 0}
+ .salearea .divider{margin:7px 0}
+ .salearea .section{margin-top:8px}
+}
+@media print{.salearea>.panel:nth-child(2),.salearea>.panel:first-child{max-height:none!important;height:auto!important;overflow:visible!important}.sale-cart-list{max-height:none!important;overflow:visible!important}}
+/* MADAR pharmacy workstation; readable 1366x768 receipt and finance desk. */
+body{font-size:14px;line-height:1.55}
+.sidebar nav button{font-size:13px;min-height:37px}
+.salearea .cartitem strong{font-size:14px}
+.salearea .product-card b{font-size:13px}
+.salearea>.panel:nth-child(2) .sale-cart-list{max-height:clamp(110px,30vh,270px)}
+.field>label,.field label{font-size:13px;font-weight:650}
+.field input,.field select,input,select{font-size:14px;min-height:36px}
+.btn{font-size:14px;min-height:36px}
+.salearea .panel:nth-child(2)>div.section:has(button[onclick="confirmSale()"]){position:sticky;bottom:-14px;z-index:3}
+.madar-daily-toolbar{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.madar-daily-toolbar>.field{max-width:230px;flex:1}
+.madar-daily-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+.madar-day-panel .tablewrap{max-height:320px;overflow:auto}
+.madar-day-panel .tablewrap table{font-size:13px}
+.madar-day-panel h3{font-size:16px;margin:8px 0 12px}
+#madar-daily-invoices .tablewrap{max-height:450px}
+.thermal-receipt{color:#101010;background:white;font-family:Tahoma,Arial,sans-serif;font-size:11px;line-height:1.5;direction:rtl}
+.thermal-receipt .receipt-center{text-align:center}
+.thermal-receipt h2{font-size:19px;margin:0 0 4px}
+.thermal-receipt p{margin:2px 0 7px}
+.thermal-receipt .receipt-divider{border-bottom:1px dashed #444;margin:9px 0}
+.thermal-receipt .receipt-line{padding:4px 0;border-bottom:1px dotted #bbb}
+.thermal-receipt .receipt-line-name{font-weight:bold;overflow-wrap:anywhere}
+.thermal-receipt .receipt-line-nums,.thermal-receipt .receipt-sum{display:flex;justify-content:space-between;align-items:start;gap:8px}
+.thermal-receipt .receipt-grand{font-size:13px;font-weight:bold;border-top:1px solid #888;padding-top:5px;margin-top:4px}
+@media(max-width:1100px){.madar-daily-kpis{grid-template-columns:repeat(2,1fr)}}
+@media print{
+ @page{margin:3mm}
+ body.printing-receipt.paper-thermal58 #printable{width:48mm!important;max-width:48mm!important;font-size:9pt!important}
+ body.printing-receipt.paper-thermal80 #printable{width:72mm!important;max-width:72mm!important;font-size:10pt!important}
+ body.printing-receipt .thermal-receipt .receipt-line-name{font-size:inherit}
+ body.printing-daily .sidebar,body.printing-daily .topbar,body.printing-daily .madar-daily-toolbar,body.printing-daily #madar-daily-invoices,body.printing-daily .madar-day-panel>.panel-head:last-of-type,body.printing-daily .btn{display:none!important}
+ body.printing-daily .main{padding:0!important}
+ body.printing-daily .panel{box-shadow:none!important}
+}
+
+.madar-nav-symbol{font-size:18px;width:24px;text-align:center}.madar-extra-menu{margin-top:10px;border-top:1px solid #355267;padding-top:10px}.madar-extra-menu summary{list-style:none;cursor:pointer;padding:10px 12px;color:#bfd5e5;font-size:13px}.madar-extra-menu summary:hover{color:white}.madar-extra-menu[open] summary{color:white}
+/* Reserve room for at least two invoice lines; avoid collapsing the cart to one row. */
+@media (min-width:841px){
+ .salearea>.panel:nth-child(2) .sale-cart-list{min-height:127px;flex-shrink:0}
+ .salearea>.panel:nth-child(2) .divider{margin:6px 0}
+ .salearea>.panel:nth-child(2) .formgrid{gap:6px}
+ .salearea>.panel:nth-child(2) .field{margin:0}
+}
+
+/* MADAR 1.4 — comfortable laptop workflows, clearer type and fewer horizontal scrolls */
+:root {--ink:#16352f;--muted:#536b65;--line:#cddbd5}
+html{font-size:15px}
+.field label{font-size:13px;color:#315b50}
+.field input,.field select,.field textarea,input.control,select.control{font-size:15px;padding:11px 12px;min-height:44px}
+.btn{font-size:14px;min-height:42px}
+.madar-purchase-screen{max-width:1540px;margin:0 auto}
+.madar-purchase-screen .panel{padding:16px 19px;margin-bottom:13px}
+.madar-purchase-screen .madar-buy-header{display:grid;grid-template-columns:minmax(280px,2fr) minmax(170px,1fr);gap:12px}
+.madar-purchase-finder{display:grid;grid-template-columns:minmax(230px,1.25fr) minmax(250px,1.5fr) auto auto;gap:10px;align-items:end;margin-top:15px}
+.madar-purchase-finder .btn{min-height:44px}
+.madar-buy-advanced{margin-top:12px}
+.madar-buy-lines{display:grid;gap:10px;max-height:340px;overflow:auto;padding:4px 2px 7px;scrollbar-width:thin}
+.madar-buy-line{border:1px solid #dbe8e2;background:#fcfefd;padding:13px;border-radius:13px}
+.madar-buy-line-title,.madar-buy-line-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.madar-buy-line-title strong{font-size:16px}
+.madar-buy-line-fields{display:grid;grid-template-columns:repeat(4,minmax(100px,1fr));gap:12px;margin:9px 0}
+.madar-buy-line-fields>.field{max-width:275px}
+.madar-buy-line-foot{font-size:13px;color:#3b5950;border-top:1px solid #e5eee9;padding-top:7px}
+.madar-extras{background:#f3f8f5;border-radius:10px;padding:10px}
+.madar-partial-choice{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:650;cursor:pointer;margin-bottom:9px}
+.madar-partial-choice input{width:18px;height:18px;accent-color:var(--green)}
+.madar-buy-auto-note{padding:7px 12px;margin-bottom:12px}
+.madar-purchase-checkout{display:grid;gap:10px}
+.madar-purchase-total{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:3px 0 12px;font-size:16px}
+.madar-purchase-total strong{font-size:25px;color:var(--green)}
+.madar-pay-row{display:grid;grid-template-columns:repeat(3,minmax(170px,1fr));gap:10px}
+.madar-submit{min-width:285px;font-size:15px}
+.madar-catalog-search{display:flex;align-items:end;gap:14px;margin-bottom:16px}
+.madar-catalog-search .field{flex:1}
+.madar-catalog-package{padding:3px 0;display:flex;align-items:center;justify-content:space-between;gap:9px}
+.madar-catalog-package+.madar-catalog-package{border-top:1px solid #eef2f0}
+.madar-select-search{width:100%;max-width:100%;border:1px solid #a5d1c1;border-radius:8px;padding:9px 11px;background:#f3fbf8;font-size:14px;margin:1px 0 7px;min-height:42px;color:#184739}
+.madar-unavailable-tip{grid-column:1/-1;padding:9px;border-radius:9px;background:#fff4e2;color:#915519}
+.madar-not-saleable{opacity:.65}
+@media(max-width:1150px){.madar-purchase-finder{grid-template-columns:repeat(2,minmax(0,1fr))}.madar-buy-line-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.madar-purchase-screen .madar-buy-header,.madar-purchase-finder,.madar-buy-line-fields,.madar-pay-row{grid-template-columns:repeat(2,minmax(0,1fr))}.madar-submit{width:100%;min-width:0}}
+@media(max-width:520px){.madar-purchase-screen .madar-buy-header,.madar-purchase-finder,.madar-buy-line-fields,.madar-pay-row{grid-template-columns:1fr}}
+@media print{.madar-select-search,.madar-catalog-search,.madar-buy-advanced{display:none!important}}
+.madar-supplier-fast{margin:5px 0}
+.madar-list-filter{display:flex;align-items:center;gap:13px;margin:10px 0}
+.madar-list-filter input{max-width:470px}
+.tablewrap tbody tr[hidden]{display:none!important}
+.tablewrap thead th{position:sticky;top:0;z-index:1}
+.tablewrap tbody tr:nth-child(even){background:#f8faf9}
+
+
+/* NOVA_BATCH02_ADDITION */
+.nova-buy-suggestions{grid-column:1/-1;max-height:250px;overflow-y:auto;display:grid;gap:6px;overscroll-behavior:contain}
+.nova-buy-suggestion{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel,#fff);border:1px solid #cbdce3;border-radius:9px;padding:11px;text-align:right;cursor:pointer}
+.nova-buy-suggestion small{opacity:.72;white-space:normal}.nova-buy-suggestion:hover,.nova-buy-suggestion.selected{background:#dcedea;border-color:#117a81}
+
+/* NOVA batch03: do not show historical upstream logo until hospital branding is loaded */
+.login-card .brand-logo:not([src^='data:']),.sidebar .brand-logo:not([src^='data:']){display:none}
+
+/* NOVA_BATCH05_EXTENSION: compact cashier and pharmacy cards */
+.nova-holdbar{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;border:1px solid #cce5d7;border-radius:14px;background:#f5fcf8;padding:13px}
+.nova-holdlist{flex:1}.nova-held-row{display:flex;gap:8px;align-items:center;background:#fff;padding:7px;border-radius:10px;width:100%}
+.nova-held-row small{margin-inline-end:auto;color:#608076}
+.nova-task-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:15px}
+.nova-task-card{padding:17px;text-align:start;display:grid;gap:8px;background:#fff;border:1px solid #d2e7de;border-radius:15px;cursor:pointer}
+.nova-task-card b{font-size:1.9rem;color:#0e6758}
+.nova-cashier-quick{border:1px solid #d5e5db;border-radius:13px;padding:15px;margin-top:16px}
+.nova-cashier-quick summary{cursor:pointer;font-weight:700}
+.nova-thermal{width:75mm;max-width:75mm;padding:3mm;margin:auto;font:11px/1.7 Arial,sans-serif}
+.nova-thermal h3{text-align:center}
+@media print{body.printing-nova-thermal .nova-thermal{box-shadow:none;border:0;width:75mm!important;max-width:75mm!important} }
+
+
+/* NOVA Batch08: calm additions to existing purchase layout; do not replace it. */
+.nova-purchase-controls{display:flex;flex-wrap:wrap;align-items:end;gap:9px;border:1px solid #c9ded7;padding:10px 14px;border-radius:11px;margin:9px 0;background:#f5faf8}
+.nova-purchase-controls .field{min-width:160px;max-width:220px;margin:0}
+.nova-purchase-controls input{width:100%;min-width:0}
+.nova-purchase-price-field{min-width:145px}
+.nova-purchase-price-field small{display:block;font-size:11px;margin-top:3px}
+.nova-draft-item{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-bottom:1px solid #e4eee9;padding:10px 4px}
+.nova-draft-item small{margin-inline-start:auto}
+.nova-not-priced{opacity:.82;border-style:dashed!important}
+.nova-payment-placeholder{display:grid;gap:5px;border:1px solid #d7e5e0;padding:10px;border-radius:9px;margin:10px 0}
+.nova-payment-placeholder span{font-weight:600;color:#125b4d}
+.nova-payment-placeholder small{color:#647f75}
+.nova-expiry-grid,.nova-report-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.nova-expiry-tile{border:1px solid #d6e4dc;background:#f7fcf9;border-radius:12px;padding:14px;color:#204139;text-align:right}
+.nova-expiry-tile strong{display:block;font-size:24px}
+.nova-expiry-tile span{display:block;font-size:13px}
+.nova-expiry-tile:hover{background:#e6f5ed}
+.nova-business-tools{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.nova-business-tools label{display:grid;gap:5px;font-weight:600}
+.nova-business-tools input{min-height:37px;padding:5px;border:1px solid #ccdcd4;border-radius:8px}
+.nova-report-kpis>div{background:#eef8f2;padding:12px;border-radius:12px;display:grid;gap:6px}
+.nova-report-kpis b{font-size:22px;color:#0e604b}
+.nova-report-kpis small{font-size:12px;color:#48675c}
+.nova-report-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.nova-report-section{margin-top:16px;min-width:0}
+.nova-report-section h3{border-bottom:2px solid #66c5a3;padding-bottom:8px;color:#174b3d}
+.nova-report-notes{font-size:12px;color:#536d64;border-top:1px solid #d4e6db;margin-top:14px}
+.nova-report-notes p{margin:6px 0}
+@media(max-width:900px){.nova-report-sections{grid-template-columns:1fr}.nova-expiry-grid,.nova-report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{
+ body.nova-print-business .sidebar,body.nova-print-business .topbar,
+ body.nova-print-business #content>*:not(#nova-business-report),
+ body.nova-print-business .nova-business-tools{display:none!important}
+ body.nova-print-business .main{margin:0!important}
+ body.nova-print-business #content{padding:0!important}
+ body.nova-print-business #nova-business-report{box-shadow:none!important;border:0!important}
+ body.nova-print-business .nova-report-section{break-inside:avoid}
+}
+
+
+
+/* NOVA Batch09: Batch05 inserted a holdbar as the FIRST grid child.
+   Old :nth-child(2) rules inadvertently stretched the SEARCH panel to 100vh.
+   Target semantic panels to correct it, regardless of child order. */
+.salearea{display:grid!important;grid-template-columns:minmax(260px,.75fr) minmax(0,1.5fr)!important;align-items:start!important;gap:12px!important}
+.salearea>.nova-holdbar{grid-column:1/-1!important;grid-row:1!important;align-items:center!important;min-height:0!important;margin:0!important}
+.salearea .nova-holdbar-compact{padding:8px 12px!important}
+.salearea .nova-holdbar #nova-holdlist{display:none!important}
+.salearea .nova-held-count{background:#e4f4eb;padding:5px 10px;border-radius:999px;color:#10634e;font-size:12px}
+.salearea>.panel.nova-pos-search{grid-column:1!important;grid-row:2!important;min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column!important;align-self:start!important}
+.salearea>.panel.nova-pos-checkout{grid-column:2!important;grid-row:2!important;min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;display:block!important;align-self:start!important;padding:14px!important}
+.salearea>.nova-pos-search .sale-catalog{display:grid!important;align-content:start!important;flex:none!important;min-height:0!important;height:auto!important;max-height:min(52vh,440px)!important;overflow:auto!important;grid-template-columns:1fr!important;padding:0 3px!important}
+.salearea>.nova-pos-checkout .sale-cart-list{min-height:0!important;max-height:clamp(105px,27vh,210px)!important;overflow-y:auto!important;flex:none!important;margin:0!important}
+.salearea>.nova-pos-checkout .divider{margin:7px 0!important}
+.salearea>.nova-pos-checkout .section{margin-top:8px!important}
+.salearea>.nova-pos-checkout .field{margin:0!important}
+.salearea>.nova-pos-checkout .pay-buttons{margin:5px 0!important}
+.salearea>.nova-pos-checkout>div.section:has(button[onclick="confirmSale()"]){position:sticky;bottom:0;z-index:2;background:white;padding:8px 0 4px;box-shadow:0 -6px 16px -12px #0003}
+.nova-hold-entry{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;border-bottom:1px solid #dce8e3;padding:12px 4px}
+.nova-hold-entry>div:first-child{display:grid;gap:5px}.nova-hold-entry small{font-size:12px;color:#657c72}
+.nova-hold-entry .actions{display:flex;gap:8px}
+@media(max-width:950px){.salearea{grid-template-columns:minmax(0,1fr)!important}.salearea>.nova-holdbar{grid-column:1!important}.salearea>.panel.nova-pos-search{grid-column:1!important;grid-row:2!important}.salearea>.panel.nova-pos-checkout{grid-column:1!important;grid-row:3!important}.salearea>.nova-pos-search .sale-catalog{max-height:230px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media print{.salearea>.panel.nova-pos-checkout,.salearea>.panel.nova-pos-search{max-height:none!important;overflow:visible!important}}
+
+/* NOVA POS: single authoritative cart viewport and payment controls.
+   Layout remains responsive; the pharmacy receipt print rules above are untouched. */
+@media screen{
+ .salearea>.nova-pos-search input#pos-scan{width:100%!important;min-height:42px!important}
+ .salearea>.nova-pos-checkout .sale-cart-list{
+   height:clamp(170px,30vh,280px)!important;
+   max-height:280px!important;min-height:0!important;
+   overflow-y:auto!important;overscroll-behavior:contain!important;
+   scrollbar-gutter:stable!important
+ }
+ .salearea>.nova-pos-checkout .pay-buttons{
+   display:flex!important;flex-wrap:wrap!important;
+   align-items:center!important;gap:8px!important;margin:8px 0!important
+ }
+ .salearea>.nova-pos-checkout .pay-buttons button,
+ .salearea>.nova-pos-checkout .pay-buttons label{
+   display:inline-flex;align-items:center;justify-content:center;
+   min-height:42px;padding:8px 14px;border-radius:10px;font-weight:650
+ }
+}
+@media screen and (max-width:950px){
+ .salearea>.nova-pos-checkout .sale-cart-list{height:clamp(150px,26vh,240px)!important;max-height:240px!important}
+}
+
+/* Cashier viewport polish: only on-screen POS, never thermal print. */
+@media screen{
+ .salearea .nova-holdbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+ .salearea .nova-held-count{font-weight:700;font-variant-numeric:tabular-nums}
+ .salearea>.nova-pos-checkout{min-width:0}
+ .salearea>.nova-pos-checkout .sale-cart-list{scrollbar-width:thin;scrollbar-color:#88b7ae transparent}
+ .salearea>.nova-pos-checkout button:focus-visible,.salearea>.nova-pos-search input:focus-visible{outline:3px solid #087f8c;outline-offset:2px}
+ .salearea>.nova-pos-checkout .pay-buttons button{flex:1 1 112px;white-space:normal;line-height:1.35}
+}
+@media screen and (max-width:650px){
+ .salearea>.nova-pos-checkout .pay-buttons button{flex-basis:calc(50% - 8px)}
+}
+
+/* The cart viewport is always visible, including an empty invoice.
+   Scroll only the medicine rows, not the payment controls below them. */
+@media screen{
+ .salearea>.nova-pos-checkout .sale-cart-list{
+   display:block!important;
+   box-sizing:border-box!important;
+   height:clamp(148px,23vh,210px)!important;
+   min-height:148px!important;
+   max-height:210px!important;
+   overflow-y:auto!important;
+   overflow-x:hidden!important;
+   border:1px solid #d6e4e7!important;
+   border-radius:12px!important;
+   background:#fff!important;
+   padding:8px!important;
+ }
+ .salearea>.nova-pos-checkout [hidden],
+ .salearea>.nova-pos-checkout label[hidden],
+ .salearea>.nova-pos-checkout .field[hidden]{display:none!important}
+ .salearea>.nova-pos-checkout .pay-buttons{margin-top:4px!important}
+}
+
+/* NOVA POS final compact layout: no giant empty medicines block. */
+@media screen{
+ .salearea>.panel.nova-pos-search{padding:12px!important}
+ .salearea>.panel.nova-pos-search .panel-head{margin-bottom:8px!important}
+ .salearea>.nova-pos-search .sale-catalog{max-height:clamp(180px,36vh,340px)!important;overflow-y:auto!important}
+ .salearea>.panel.nova-pos-checkout{padding:12px 14px!important}
+ .salearea>.nova-pos-checkout .sale-cart-list{
+   height:auto!important;min-height:74px!important;max-height:210px!important;
+   overflow-y:auto!important;padding:7px!important
+ }
+ .salearea>.nova-pos-checkout .sale-cart-list:empty{min-height:74px!important}
+ .salearea>.nova-pos-checkout .section{margin-top:6px!important}
+ .salearea>.nova-pos-checkout .divider{margin:6px 0!important}
+}
+@media screen and (max-width:950px){
+ .salearea>.nova-pos-search .sale-catalog{max-height:240px!important}
+ .salearea>.nova-pos-checkout .sale-cart-list{max-height:180px!important}
+}
+
+
+/* NOVA Batch12: keep insurance identification compact inside existing POS */
+.nova-insured-panel{border:1px solid #cbded5;background:#f7fcf9;padding:11px;border-radius:12px;margin:8px 0 12px;display:grid;gap:9px;min-width:0}
+.nova-insured-title{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.nova-insured-title small{color:#557a65}
+.nova-insured-search{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.nova-insured-search input{flex:1;min-width:145px;padding:8px 10px;border:1px solid #c3d9cf;border-radius:8px}
+#nova-insured-results,#nova-hospital-patient-results{display:grid;gap:4px;max-height:170px;overflow:auto}
+.nova-insured-result{width:100%;display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between;text-align:right;border:1px solid #d3e5dc;background:white;border-radius:8px;padding:8px;cursor:pointer}
+.nova-insured-result:hover{background:#e8f6ee}
+.nova-insured-result small{color:#506d60}
+.nova-insured-selected{display:grid;gap:3px;border:1px solid #a9d1bd;background:#eaf8f0;border-radius:8px;padding:9px}
+.nova-insured-verify{display:flex;align-items:flex-start;gap:8px;font-weight:600}
+.nova-insured-verify input{margin-top:4px;flex:none}
+.nova-insured-enroll{display:grid;gap:10px}
+.receipt-insured-identity{margin:2mm 0;font-size:9pt}
+.receipt-insured-identity div{margin:1mm 0}
+.nova-insurance-statement-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin:12px 0}
+.nova-insurance-statement-toolbar label{display:grid;gap:5px;min-width:150px}
+.nova-insurance-statement-toolbar input,.nova-insurance-statement-toolbar select{padding:8px;border:1px solid #cbded5;border-radius:7px}
+.nova-claim-table{max-width:100%;overflow:auto}
+.nova-claim-table table{min-width:1200px}
+
+/* Direct / insurance mode selector: clear cashier-facing actions. */
+.nova-sale-mode-switch{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;padding:8px;border:1px solid #d4e5df;border-radius:12px;background:#f6faf9}
+.nova-sale-mode-switch .btn{min-height:42px;padding:9px 18px;border-radius:9px;font-weight:700}
+
+/* Respect the actual insurance-mode toggle: display:grid above must not override hidden. */
+.nova-insured-panel[hidden]{display:none!important}
+.nova-sale-mode-switch .btn:focus-visible,.nova-insured-panel input:focus-visible{outline:3px solid #0b8791;outline-offset:2px}
+
+/* NOVA compact insurance checkout: preserve all existing form handlers. */
+.salearea .nova-sale-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:5px;margin:8px 0 10px;border:1px solid #d6e4e7;background:#f8fafb;border-radius:13px}
+.salearea .nova-sale-mode-switch .btn{min-width:0;min-height:39px;padding:8px 10px;font-size:13px}
+.salearea .nova-insured-panel{padding:12px 14px;margin:6px 0 10px;gap:8px;border:1px solid #d4e5e0;background:#fbfdfc;box-shadow:none;max-width:100%;overflow:hidden}
+.salearea .nova-insured-title{align-items:center}
+.salearea .nova-insured-title b{font-size:14px}
+.salearea .nova-insured-title small{font-size:11px;line-height:1.5}
+.salearea .nova-insured-search{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+.salearea .nova-insured-search input{width:100%;min-width:0;min-height:38px}
+.salearea .nova-insured-search .btn{padding:7px 10px;min-height:38px;white-space:nowrap}
+.salearea .nova-insured-selected{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:10px}
+.salearea .nova-insured-selected>b{grid-column:1/-1}
+.salearea .nova-insured-selected span{overflow-wrap:anywhere}
+.salearea .nova-insured-verify{font-size:12px;line-height:1.65;padding:8px 10px;background:#edf7f1;border-radius:8px}
+.salearea .nova-insured-panel .muted-note{margin:0;font-size:12px;line-height:1.65}
+@media(max-width:650px){.salearea .nova-insured-search{grid-template-columns:1fr 1fr}.salearea .nova-insured-search input{grid-column:1/-1}.salearea .nova-insured-selected{grid-template-columns:1fr}}
+
+/* Single insurance workflow: insurer/contract controls now live in one panel. */
+.salearea .nova-insurance-contract-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.salearea .nova-insurance-contract-fields>label,.salearea .nova-insurance-contract-fields>.field{min-width:0;margin:0}
+.salearea .nova-insurance-contract-fields select{width:100%;max-width:100%}
+@media(max-width:650px){.salearea .nova-insurance-contract-fields{grid-template-columns:1fr}}
+
+/* Claims administration only: clearly separate the monthly report from optional enrollment. */
+.nova-insurance-statement{min-width:0}
+.nova-insurance-statement .nova-claim-table{border:1px solid #dbe7e4;border-radius:10px}
+.nova-insurance-statement .nova-claim-table table{font-variant-numeric:tabular-nums}
+.nova-admin-insured-enrollment{margin:14px 0;border:1px solid #d6e5e1;border-radius:12px;background:#fbfdfc;overflow:hidden}
+.nova-admin-insured-enrollment>summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style-position:inside;color:#245c56}
+.nova-admin-insured-enrollment[open]>summary{border-bottom:1px solid #d6e5e1;background:#f0f8f5}
+.nova-admin-insured-enrollment>.panel{margin:0;border:0;box-shadow:none}
+.nova-admin-insured-enrollment .nova-admin-patient-results{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.nova-admin-insured-enrollment .nova-admin-selected{font-weight:700;color:#245c56}
+.nova-admin-insured-enrollment select,.nova-admin-insured-enrollment input:not([type=checkbox]){max-width:100%}
+@media(max-width:650px){.nova-insurance-statement-toolbar label{min-width:100%;flex:1}.nova-admin-insured-enrollment>summary{padding:12px}}
+
+/* Pharmacy-only family coverage administration: never style the POS. */
+.nova-pharmacy-relation-settings{margin:14px 0;padding:0;overflow:hidden}
+.nova-pharmacy-relation-settings>summary{cursor:pointer;padding:14px 16px;font-weight:700}
+.nova-pharmacy-relation-settings[open]{padding:0 16px 16px}
+.nova-pharmacy-relation-settings[open]>summary{margin:0 -16px 12px;background:#f1f8f5;border-bottom:1px solid #d6e5e1}
+.nova-pharmacy-relation-settings .nova-relation-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #e2eae8}
+.nova-pharmacy-relation-settings input,.nova-pharmacy-relation-settings select{max-width:100%;min-width:0}
+
+
+
+/* NOVA Batch13 — approved premium purchases: invoice left, search right, RTL inside each pane */
+.nova13-purchase{display:grid;gap:12px;color:#173c38}
+.nova13-purchase .panel{margin:0;padding:14px;border:1px solid #d6e8e4;border-radius:15px;box-shadow:0 3px 12px rgba(0,61,65,.06)}
+.nova13-header{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.nova13-header .madar-buy-header{display:grid;grid-template-columns:minmax(200px,1.5fr) minmax(145px,.9fr) minmax(170px,1.1fr);gap:12px;flex:1}
+.nova13-header .field{min-width:0}
+.nova13-columns{display:grid;direction:ltr;grid-template-columns:minmax(0,1.35fr) minmax(345px,.94fr);gap:12px;align-items:stretch}
+.nova13-columns>.panel{min-width:0;direction:rtl}
+.nova13-purchase .panel-head{margin-bottom:12px;gap:8px}
+.nova13-purchase .panel-head h2{font-size:17px;color:#113f3c}
+.nova13-table-scroll{overflow:auto;max-height:395px;min-height:170px;overscroll-behavior:contain;border:1px solid #e0ebe8;border-radius:12px;scrollbar-width:thin}
+.nova13-table-scroll table{min-width:690px;margin:0}
+.nova13-table-scroll thead{position:sticky;top:0;z-index:2}
+.nova13-table-scroll th{background:#edf5f3;color:#365e56;font-size:12px}
+.nova13-table-scroll td{padding:7px 8px;vertical-align:middle;border-bottom:1px solid #edf1ef}
+.nova13-row strong{font-size:12px;display:block}
+.nova13-row small{font-size:10px;color:#698079;display:block}
+.nova13-row input{width:100%;max-width:105px;min-width:62px;min-height:34px;border:1px solid #cfdfd9;border-radius:7px;padding:5px 6px;font-size:12px;background:white}
+.nova13-detail-button{display:inline-flex;border:0;background:none;padding:3px 0;font-size:11px;color:#068779;text-decoration:underline;cursor:pointer}
+.nova13-money{font-weight:800;color:#126e62;white-space:nowrap}
+.nova13-delete{border:1px solid #f4ced2;background:#fff4f4;color:#b12745;border-radius:6px;min-width:29px;min-height:29px;font-size:19px;line-height:1}
+.nova13-subrow td{padding:0 8px 6px}
+.nova13-row-details{display:flex;flex-wrap:wrap;gap:9px;align-items:center;background:#f7fbf9;border-radius:6px;padding:6px 9px}
+.nova13-row-details label{font-size:11px;color:#58736a;display:inline-flex;align-items:center;gap:5px}
+.nova13-row-details input{width:115px;min-height:30px;border:1px solid #d2e4dc;border-radius:5px;padding:4px 7px}
+.nova13-subprice{display:grid;gap:2px;border-top:1px dashed #cee1da;margin-top:5px;padding-top:4px;font-size:10px;color:#116e64}
+.nova13-subprice label{font-size:10px;color:#527b6b}
+.nova13-subprice input{width:95px;margin-top:3px}
+.nova13-options-slot .nova-purchase-controls{margin:11px 0!important;padding:9px!important}
+.nova13-options-slot .nova-purchase-controls .field{min-width:150px}
+.nova13-more{border:1px solid #d9e9e4;border-radius:10px;margin-top:11px;padding:9px;background:#f8fbfa}
+.nova13-more summary{font-weight:700;font-size:12px;color:#1a6962;cursor:pointer;list-style:revert}
+.nova13-more-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:10px}
+.nova13-more-fields>.field{min-width:0}
+.nova13-check{display:flex;align-items:center;gap:8px;font-size:12px}
+.nova13-totals{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;padding:13px;border-radius:10px;background:#e8f7f0;color:#14534a;font-size:13px}
+.nova13-totals b{font-size:17px;color:#066752}
+.nova13-search{display:flex;align-items:center;gap:7px;border:1px solid #b9dad0;border-radius:10px;padding:6px 9px}
+.nova13-search input{border:0!important;min-width:0;outline:0;flex:1;padding:7px;min-height:34px}
+.nova13-search span{font-size:23px;color:#087d73}
+.nova13-results{display:grid;gap:5px;max-height:175px;overflow-y:auto;overscroll-behavior:contain;margin-top:8px;scrollbar-width:thin}
+.nova13-hit{display:flex;width:100%;justify-content:space-between;align-items:center;gap:9px;text-align:right;padding:8px 10px;border:1px solid #e2eae7;border-radius:8px;background:#fff;cursor:pointer}
+.nova13-hit:hover,.nova13-hit:focus-visible{border-color:#0a9b88;background:#f1faf6}
+.nova13-hit strong{display:block;font-size:12px}
+.nova13-hit small{display:block;font-size:10px;color:#748d82}
+.nova13-hit .tag{flex:none}
+.nova13-selected{background:#f7fcfa;border:1px solid #d4e9de;border-radius:12px;padding:12px;margin-top:10px}
+.nova13-selection-empty{color:#658379;text-align:center;padding:18px}
+.nova13-selected-head{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.nova13-selected-head b{font-size:15px}
+.nova13-selected-head small{display:block;color:#607b6d;font-size:11px}
+.nova13-stockline{font-size:11px;margin:10px 0;color:#43695f}
+.nova13-stockline strong{color:#087562}
+.nova13-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+.nova13-field{display:grid;gap:5px;font-size:11px;color:#56746b;font-weight:650;min-width:0}
+.nova13-field input{min-width:0;width:100%;border:1px solid #cddfd8;border-radius:8px;padding:7px;min-height:36px;background:#fff;font-size:13px;color:#1f4d47}
+.nova13-wide{grid-column:1/-1}
+.nova13-unit-toggle{display:flex;gap:8px;flex-wrap:wrap}
+.nova13-unit-toggle label{background:#fff;border:1px solid #caddd3;padding:7px;border-radius:8px;flex:1;white-space:nowrap;font-weight:600;font-size:11px}
+.nova13-unit-toggle label{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:130px;cursor:pointer}
+.nova13-unit-toggle input[type="radio"]{width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;padding:0!important;margin:0;flex:none;accent-color:#078b80}
+.nova13-entry-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.nova13-add{flex:1;min-width:140px}
+.nova13-quick{border:1px solid #b7dacd;border-radius:12px;padding:12px;margin-top:10px;background:#f1faf5}
+.nova13-quick-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.nova13-quick .section{margin-top:12px}
+.nova13-footer{padding:11px!important}
+.nova13-footer-actions{display:flex;flex-wrap:wrap;gap:8px}
+.nova13-footer-actions>.btn:first-child{flex:1;min-width:185px}
+.nova13-purchase input:focus-visible,.nova13-purchase button:focus-visible{outline:2px solid #11988b;outline-offset:1px}
+@media(max-width:1150px){
+ .nova13-columns{grid-template-columns:minmax(0,1.1fr) minmax(330px,.9fr)}
+ .nova13-header .madar-buy-header{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:930px){
+ .nova13-columns{grid-template-columns:minmax(0,1fr)}
+ .nova13-columns>.nova13-finder{grid-row:1}
+ .nova13-columns>.nova13-invoice{grid-row:2}
+ .nova13-header .madar-buy-header{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:580px){
+ .nova13-header .madar-buy-header,.nova13-more-fields{grid-template-columns:1fr}
+ .nova13-entry-grid{grid-template-columns:1fr}
+ .nova13-totals{flex-wrap:wrap}
+ .nova13-table-scroll{max-height:330px}
+}
+@media print{.nova13-columns{display:block}.nova13-table-scroll{max-height:none;overflow:visible}.nova13-finder,.nova13-footer{display:none!important}}
+
+
+
+
+/* NOVA17: restore usable pharmacy checkout geometry; no sales/refund logic changes. */
+@media screen and (min-width:951px){
+.salearea{display:grid!important;grid-template-columns:minmax(300px,1fr) minmax(0,1.65fr)!important;align-items:start!important;gap:12px!important}
+.salearea>.nova-holdbar{grid-column:1/-1!important;grid-row:1!important;min-height:0!important}
+.salearea>.panel.nova-pos-search{grid-column:1!important;grid-row:2!important;height:auto!important;min-height:0!important;overflow:visible!important}
+.salearea>.panel.nova-pos-checkout{grid-column:2!important;grid-row:2!important;height:auto!important;min-height:0!important;overflow:visible!important}
+.salearea>.nova-pos-checkout .sale-cart-list{height:auto!important;min-height:80px!important;max-height:240px!important;overflow-y:auto!important}
+.salearea>.nova-pos-checkout .pay-buttons{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+}
+@media screen and (max-width:950px){
+.salearea{display:flex!important;flex-direction:column!important}
+.salearea>.panel{width:100%!important}
+.salearea>.nova-pos-checkout .sale-cart-list{height:auto!important;min-height:80px!important;max-height:260px!important}
+}

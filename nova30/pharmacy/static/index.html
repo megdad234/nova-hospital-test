@@ -1,0 +1,143 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOVA Pharmacy — إدارة الصيدلية</title><link rel="stylesheet" href="/static/style.css"></head><body><div id="notify" class="toast" hidden></div><section id="auth" class="auth-panel"><div class="login-card"><img class="brand-logo" src="/static/logo.png" alt="NOVA"><h1>NOVA <small>Commercial Pharmacy</small></h1><p class="muted">نظام إدارة الصيدلية المستقل</p><div id="auth-body"></div><p class="subnote">يعمل النظام محلياً دون اتصال بالإنترنت. </p></div></section><div id="shell" hidden><aside class="sidebar"><div class="brand"><img class="brand-logo" src="/static/logo.png" alt="NOVA"><div><strong>NOVA Pharmacy</strong><small>إدارة الصيدلية</small></div></div><div class="side-label">العمليات اليومية</div><nav id="nav"></nav><div class="sidebar-bottom"><span class="online-dot"></span> خادم محلي · لا يحتاج إنترنت</div></aside><main class="main"><header class="topbar"><div><h1 id="page-title">الرئيسية</h1><div id="page-sub" class="muted">إدارة التشغيل اليومي</div></div><div class="topactions"><span class="time" id="clock"></span><span class="pill" id="username">—</span><button class="btn outline small" id="logout">خروج</button></div></header><div id="content"></div></main></div><div id="modal" class="modal-backdrop" hidden><div class="modal-window"><div class="modal-head"><h2 id="modal-title"></h2><button id="close-modal" class="icon-button" aria-label="إغلاق">×</button></div><div id="modal-body"></div></div></div><script src="/static/app.js"></script><script src="/static/v06_extensions.js"></script><script src="/static/opening_inventory.js"></script><script src="/static/workstation_upgrade.js"></script><script src="/static/daily_finance.js"></script><script src="/static/ux_v14.js"></script><script src="/static/nova_pharmacy_batch08.js"></script><script src="/static/nova_bulk_prices_ui.js"></script><script src="/static/nova_manual_price_editor.js"></script><script>(() => {
+  'use strict';
+  const css = document.createElement('style');
+  css.textContent = `
+  .n30-trigger{font:600 13px/1.6 Tahoma,Arial,sans-serif;display:flex;align-items:center;gap:8px;justify-content:center;border:0;background:transparent;color:#076656;padding:9px 10px;cursor:pointer;margin:8px auto 0;border-radius:8px}
+  .n30-trigger:hover{background:#128a7817}
+  .sidebar .n30-trigger{position:sticky;bottom:0;background:#123749;color:#cdf6ea;margin:auto 0 0;width:100%;min-height:43px;flex-shrink:0;border-radius:0;z-index:2}
+  .n30-trigger svg{width:17px;height:17px;flex-shrink:0}
+  .n30-trigger[hidden],#n30-dialog [hidden]{display:none!important}
+  #n30-dialog{background:#fff;color:#14334a;max-width:min(420px,92vw);width:100%;border:0;border-radius:20px;padding:26px;box-sizing:border-box;box-shadow:0 18px 70px #04182838;margin:auto;direction:rtl;font:15px/1.8 Tahoma,Arial,sans-serif;text-align:right}
+  #n30-dialog::backdrop{background:rgba(7,30,47,.58)}
+  #n30-dialog h2{font:700 22px/1.5 Tahoma,Arial,sans-serif;color:#113449;margin:12px 0 6px}
+  #n30-dialog p{font-size:14px;color:#456174;margin:0 0 16px}
+  #n30-dialog label{display:block;font-size:13px;font-weight:bold}
+  #n30-dialog input{box-sizing:border-box;width:100%;margin:6px 0 0;padding:12px 8px;border:1px solid #9ebaba;background:#f8fbfc;border-radius:10px;direction:ltr;text-align:center;letter-spacing:1px;font:16px monospace;color:#103247}
+  #n30-dialog input:focus{outline:2px solid #0e8473;outline-offset:1px}
+  #n30-dialog button{border-radius:9px;cursor:pointer;font:700 14px Tahoma,Arial,sans-serif;padding:12px 15px;border:none;background:#edf3f5;color:#24485a}
+  #n30-dialog button[type=submit]{color:white;background:#087465;flex:1}
+  #n30-dialog .n30-actions{display:flex;gap:10px;margin-top:18px}
+  #n30-dialog .n30-brand{color:#007866;letter-spacing:2px;font:bold 14px Arial;display:inline-block;border-bottom:3px solid #1ab698;padding-bottom:5px}
+  #n30-error{color:#a01c30;font-size:13px;display:block;margin-top:7px}
+  @media(max-width:760px){.sidebar .n30-trigger span{display:none}}
+  @media print{#n30-dialog,.n30-trigger,#n30-dialog::backdrop{display:none!important}}
+  `;
+  document.head.append(css);
+  const box=document.createElement('dialog');
+  box.id='n30-dialog';
+  box.setAttribute('aria-labelledby','n30-title');
+  box.innerHTML=`<form autocomplete="off"><span class="n30-brand" dir="ltr">NOVA</span>
+    <h2 id="n30-title"></h2><p id="n30-info"></p>
+    <label for="n30-code">رمز التفعيل الدائم</label>
+    <input id="n30-code" type="password" required maxlength="80" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="new-password" spellcheck="false" dir="ltr">
+    <span role="alert" id="n30-error"></span>
+    <div class="n30-actions"><button type="submit">تفعيل النسخة</button><button type="button">إغلاق</button></div></form>`;
+  document.body.append(box);
+  const pick=s=>box.querySelector(s), code=pick('input'), error=pick('[role=alert]');
+  const send=(path,data)=>fetch('/nova30/'+path, {method:'POST',headers:{'Content-Type':'application/json','X-Nova-Edition':'30'},body:JSON.stringify(data),cache:'no-store'});
+  let status={}, lastBasket='', dismissed=false, registering=false, timer;
+  const triggers=[];
+  function attach(parent){
+    if(!parent || parent.querySelector('.n30-trigger'))return;
+    const b=document.createElement('button');
+    b.hidden=true;
+    b.type='button';
+    b.title='تفعيل النسخة';
+    b.className='n30-trigger';
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="15" r="5"/><path d="M12 11L21 2m-3 3 3 3m-6 0 3 3"/></svg><span>تفعيل النسخة</span>';
+    b.onclick=()=>openBox();
+    parent.append(b);
+    triggers.push(b);
+  }
+  function openBox(){
+    const active=status.mode==='active', trial=status.mode==='trial';
+    const messages={
+      active:['تم التفعيل بنجاح','نسختك مفعّلة بشكل دائم. يمكنك مواصلة العمل.'],
+      trial:['تفعيل النسخة','يمكنك إدخال الرمز الآن دون انتظار انتهاء فترة التجربة.'],
+      expired:['انتهت فترة التجربة','فعّل النسخة لمتابعة العمليات الجديدة. تظل بياناتك متاحة للعرض والنسخ الاحتياطي.'],
+      clock:['راجع ساعة السيرفر','صحّح تاريخ ووقت السيرفر، أو أدخل رمز التفعيل الدائم.'],
+      repair:['تعذّر التحقق من الترخيص','بيانات الصيدلية محفوظة. أدخل الرمز الدائم أو تواصل مع الدعم.']
+    };
+    const [title,info]=messages[status.mode]||messages.repair;
+    pick('h2').textContent=title;
+    pick('p').textContent=info;
+    for(const el of [code,pick('label'),pick('[type=submit]')]) el.hidden=active;
+    pick('[type=button]').textContent=active?'متابعة العمل':trial?'لاحقاً':'العرض فقط';
+    error.textContent='';
+    if(!box.open)box.showModal();
+    if(!active)code.focus();
+  }
+  pick('[type=button]').onclick=()=>box.close();
+  box.onclose=()=>{code.value='';error.textContent='';dismissed=true};
+  function basket(){
+    if(typeof state==='undefined' || !state.user || !state.saleRows?.length)return null;
+    return {idempotency:state.idempotency,items:state.saleRows.map(r=>({package_id:r.package_id,qty:r.qty}))};
+  }
+  function apply(s){
+    const changed=status.mode!==s.mode;
+    status=s;
+    if(changed)dismissed=false;
+    triggers.forEach(b=>{b.hidden=s.mode==='active'});
+    if(s.mode==='active'){
+      code.value='';
+      clearInterval(watch);
+      clearTimeout(timer);
+      if(box.open)openBox();
+    }else if(s.mode!=='trial' && !dismissed && !box.open && !basket() && !document.querySelector('#modal:not([hidden])')){
+      openBox();
+    }
+  }
+  box.addEventListener('keydown',event=>event.stopPropagation());
+  box.onsubmit=async e=>{
+    e.preventDefault();
+    const button=pick('[type=submit]');
+    if(button.disabled)return;
+    button.disabled=true;
+    try{
+      const r=await send('activate',{code:code.value});
+      const s=await r.json();
+      code.value='';
+      if(r.ok && s.mode==='active'){apply(s);openBox()}
+      else {error.textContent=s.error||'تعذّر التفعيل';code.focus()}
+    }catch{error.textContent='تعذّر الاتصال بالسيرفر. أعد المحاولة.'}
+    finally{button.disabled=false}
+  };
+  let polling=false;
+  async function poll(){
+    if(polling)return;
+    clearTimeout(timer);
+    if(status.mode==='active')return;
+    polling=true;
+    try{
+      const r=await fetch('/nova30/status',{cache:'no-store'});
+      if(r.ok){const s=await r.json();if(status.mode!=='active')apply(s)}
+    }catch{}
+    polling=false;
+    if(status.mode!=='active')timer=setTimeout(poll,status.left>0?Math.min(status.left*1000+250,30000):12000);
+  }
+  const watch=setInterval(async ()=>{
+    if(status.mode!=='trial' || status.left>1800 || registering)return;
+    const current=basket();
+    if(!current){lastBasket='';return}
+    const key=JSON.stringify(current);
+    if(lastBasket===key)return;
+    registering=true;
+    try{if((await send('cart',current)).ok)lastBasket=key}catch{}
+    finally{registering=false}
+  },500);
+  attach(document.querySelector('#auth .login-card')||document.querySelector('#auth'));
+  attach(document.querySelector('#shell .sidebar')||document.querySelector('#shell aside'));
+  const original=window.fetch.bind(window);
+  window.fetch=async function(...args){
+    const r=await original(...args);
+    if(r.status===423 && new URL(r.url,location.href).origin===location.origin){
+      dismissed=false;
+      poll().then(()=>{if(status.mode!=='active')openBox()});
+    }
+    return r;
+  };
+  window.addEventListener('pageshow',poll);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+  poll();
+})();
+</script></body></html>

@@ -1,0 +1,74 @@
+/* NOVA Batch12: keep insurance identification compact inside existing POS */
+.nova-insured-panel{border:1px solid #cbded5;background:#f7fcf9;padding:11px;border-radius:12px;margin:8px 0 12px;display:grid;gap:9px;min-width:0}
+.nova-insured-title{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.nova-insured-title small{color:#557a65}
+.nova-insured-search{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.nova-insured-search input{flex:1;min-width:145px;padding:8px 10px;border:1px solid #c3d9cf;border-radius:8px}
+#nova-insured-results,#nova-hospital-patient-results{display:grid;gap:4px;max-height:170px;overflow:auto}
+.nova-insured-result{width:100%;display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between;text-align:right;border:1px solid #d3e5dc;background:white;border-radius:8px;padding:8px;cursor:pointer}
+.nova-insured-result:hover{background:#e8f6ee}
+.nova-insured-result small{color:#506d60}
+.nova-insured-selected{display:grid;gap:3px;border:1px solid #a9d1bd;background:#eaf8f0;border-radius:8px;padding:9px}
+.nova-insured-verify{display:flex;align-items:flex-start;gap:8px;font-weight:600}
+.nova-insured-verify input{margin-top:4px;flex:none}
+.nova-insured-enroll{display:grid;gap:10px}
+.receipt-insured-identity{margin:2mm 0;font-size:9pt}
+.receipt-insured-identity div{margin:1mm 0}
+.nova-insurance-statement-toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin:12px 0}
+.nova-insurance-statement-toolbar label{display:grid;gap:5px;min-width:150px}
+.nova-insurance-statement-toolbar input,.nova-insurance-statement-toolbar select{padding:8px;border:1px solid #cbded5;border-radius:7px}
+.nova-claim-table{max-width:100%;overflow:auto}
+.nova-claim-table table{min-width:1200px}
+
+/* Direct / insurance mode selector: clear cashier-facing actions. */
+.nova-sale-mode-switch{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;padding:8px;border:1px solid #d4e5df;border-radius:12px;background:#f6faf9}
+.nova-sale-mode-switch .btn{min-height:42px;padding:9px 18px;border-radius:9px;font-weight:700}
+
+/* Respect the actual insurance-mode toggle: display:grid above must not override hidden. */
+.nova-insured-panel[hidden]{display:none!important}
+.nova-sale-mode-switch .btn:focus-visible,.nova-insured-panel input:focus-visible{outline:3px solid #0b8791;outline-offset:2px}
+
+/* NOVA compact insurance checkout: preserve all existing form handlers. */
+.salearea .nova-sale-mode-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:5px;margin:8px 0 10px;border:1px solid #d6e4e7;background:#f8fafb;border-radius:13px}
+.salearea .nova-sale-mode-switch .btn{min-width:0;min-height:39px;padding:8px 10px;font-size:13px}
+.salearea .nova-insured-panel{padding:12px 14px;margin:6px 0 10px;gap:8px;border:1px solid #d4e5e0;background:#fbfdfc;box-shadow:none;max-width:100%;overflow:hidden}
+.salearea .nova-insured-title{align-items:center}
+.salearea .nova-insured-title b{font-size:14px}
+.salearea .nova-insured-title small{font-size:11px;line-height:1.5}
+.salearea .nova-insured-search{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+.salearea .nova-insured-search input{width:100%;min-width:0;min-height:38px}
+.salearea .nova-insured-search .btn{padding:7px 10px;min-height:38px;white-space:nowrap}
+.salearea .nova-insured-selected{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:10px}
+.salearea .nova-insured-selected>b{grid-column:1/-1}
+.salearea .nova-insured-selected span{overflow-wrap:anywhere}
+.salearea .nova-insured-verify{font-size:12px;line-height:1.65;padding:8px 10px;background:#edf7f1;border-radius:8px}
+.salearea .nova-insured-panel .muted-note{margin:0;font-size:12px;line-height:1.65}
+@media(max-width:650px){.salearea .nova-insured-search{grid-template-columns:1fr 1fr}.salearea .nova-insured-search input{grid-column:1/-1}.salearea .nova-insured-selected{grid-template-columns:1fr}}
+
+/* Single insurance workflow: insurer/contract controls now live in one panel. */
+.salearea .nova-insurance-contract-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.salearea .nova-insurance-contract-fields>label,.salearea .nova-insurance-contract-fields>.field{min-width:0;margin:0}
+.salearea .nova-insurance-contract-fields select{width:100%;max-width:100%}
+@media(max-width:650px){.salearea .nova-insurance-contract-fields{grid-template-columns:1fr}}
+
+/* Claims administration only: clearly separate the monthly report from optional enrollment. */
+.nova-insurance-statement{min-width:0}
+.nova-insurance-statement .nova-claim-table{border:1px solid #dbe7e4;border-radius:10px}
+.nova-insurance-statement .nova-claim-table table{font-variant-numeric:tabular-nums}
+.nova-admin-insured-enrollment{margin:14px 0;border:1px solid #d6e5e1;border-radius:12px;background:#fbfdfc;overflow:hidden}
+.nova-admin-insured-enrollment>summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style-position:inside;color:#245c56}
+.nova-admin-insured-enrollment[open]>summary{border-bottom:1px solid #d6e5e1;background:#f0f8f5}
+.nova-admin-insured-enrollment>.panel{margin:0;border:0;box-shadow:none}
+.nova-admin-insured-enrollment .nova-admin-patient-results{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.nova-admin-insured-enrollment .nova-admin-selected{font-weight:700;color:#245c56}
+.nova-admin-insured-enrollment select,.nova-admin-insured-enrollment input:not([type=checkbox]){max-width:100%}
+@media(max-width:650px){.nova-insurance-statement-toolbar label{min-width:100%;flex:1}.nova-admin-insured-enrollment>summary{padding:12px}}
+
+/* Pharmacy-only family coverage administration: never style the POS. */
+.nova-pharmacy-relation-settings{margin:14px 0;padding:0;overflow:hidden}
+.nova-pharmacy-relation-settings>summary{cursor:pointer;padding:14px 16px;font-weight:700}
+.nova-pharmacy-relation-settings[open]{padding:0 16px 16px}
+.nova-pharmacy-relation-settings[open]>summary{margin:0 -16px 12px;background:#f1f8f5;border-bottom:1px solid #d6e5e1}
+.nova-pharmacy-relation-settings .nova-relation-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #e2eae8}
+.nova-pharmacy-relation-settings input,.nova-pharmacy-relation-settings select{max-width:100%;min-width:0}
+

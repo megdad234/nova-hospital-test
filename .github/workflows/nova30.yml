@@ -1,0 +1,74 @@
+name: NOVA Pharmacy 30 Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [commercial-trial30-20261217]
+    paths: ['nova30/**', '.github/workflows/nova30.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the licensed server and desktop interface with disposable data
+        shell: pwsh
+        run: |
+          if (Test-Path nova30/Build-Windows.ps1) { Set-Location nova30 }
+          python -m pip install --disable-pip-version-check pyinstaller pywin32 playwright openpyxl
+          if ($LASTEXITCODE) { throw 'Dependencies' }
+          python -m playwright install chromium
+          if ($LASTEXITCODE) { throw 'Browser' }
+          python -B tests/check_ui.py
+          if ($LASTEXITCODE) { throw 'Interface tests failed' }
+      - name: Package installer
+        shell: pwsh
+        run: |
+          if (Test-Path nova30/Build-Windows.ps1) { Set-Location nova30 }
+          choco install nssm --yes --no-progress
+          if ($LASTEXITCODE) { throw 'NSSM install failed' }
+          $binary=Get-ChildItem 'C:/ProgramData/chocolatey/lib/nssm' -Recurse -Filter nssm.exe | Sort-Object FullName -Descending | Select-Object -First 1
+          if(!$binary){throw 'NSSM missing'}
+          ./Build-Windows.ps1 -Nssm $binary.FullName
+      - name: Verify clean install, first visit, expiry persistence and uninstall
+        shell: pwsh
+        run: |
+          if (Test-Path nova30/Build-Windows.ps1) { Set-Location nova30 }
+          $ErrorActionPreference='Stop'
+          $setup=(Resolve-Path 'dist/commercial-installer-candidate/NOVA-Pharmacy-30-Setup.exe').Path
+          $target=Join-Path $env:RUNNER_TEMP 'NOVA30Install'
+          $root=Join-Path $env:ProgramData 'NOVACommercialPharmacy30'
+          $state=Join-Path $root 'license30/status.dat'
+          $base='http://127.0.0.1:18793'
+          if (Test-Path $root) { throw 'Requires clean runner' }
+          function Install-Trial {
+            $p=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=$target") -Wait -PassThru
+            if ($p.ExitCode) {throw 'Setup failed'}
+            if ((Get-Service NOVACommercialPharmacy30Server).Status -ne 'Running') {throw 'Service failed'}
+            if ((Invoke-RestMethod "$base/nova30/health").edition -ne 'nova30') {throw 'Edition mismatch'}
+          }
+          Install-Trial
+          if(Test-Path $state){throw 'Install started trial prematurely'}
+          if((Invoke-WebRequest "$base/").Content -notmatch 'n30-trigger'){throw 'Activation link missing'}
+          $first=(Invoke-RestMethod "$base/nova30/status").left
+          if($first -lt 2591900 -or $first -gt 2592000){throw 'Duration mismatch'}
+          $until=(Get-FileHash $state).Hash
+          Install-Trial
+          if((Get-FileHash $state).Hash -ne $until){throw 'License overwritten on upgrade'}
+          if(!(Test-Path (Join-Path $root 'commercial_pharmacy.sqlite3'))){throw 'Database missing'}
+          $uninstaller=Get-ChildItem $target -Filter 'unins*.exe' | Select-Object -First 1
+          $p=Start-Process $uninstaller.FullName -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') -Wait -PassThru
+          if($p.ExitCode -or (Get-Service NOVACommercialPharmacy30Server -ErrorAction SilentlyContinue)){throw 'Uninstall failed'}
+          if(!(Test-Path $state) -or !(Test-Path (Join-Path $root 'commercial_pharmacy.sqlite3'))){throw 'Data lost'}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-Pharmacy-30-Windows
+          path: '**/commercial-installer-candidate/NOVA-Pharmacy-30-Setup.exe'
+          if-no-files-found: error
+          retention-days: 7
