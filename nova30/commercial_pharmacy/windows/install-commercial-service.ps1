@@ -27,6 +27,11 @@ if (!$svc) {
 }
 & $nssm set $name AppDirectory $root
 if ($LASTEXITCODE -ne 0) { throw 'NSSM working directory failed' }
+# Resolve the script relative to AppDirectory even under Program Files.
+& $nssm set $name Application $python
+if ($LASTEXITCODE -ne 0) { throw 'NSSM runtime path failed' }
+& $nssm set $name AppParameters 'pharmacy\server_host.py'
+if ($LASTEXITCODE -ne 0) { throw 'NSSM script configuration failed' }
 & $nssm set $name AppEnvironmentExtra "NOVA30_COMMERCIAL_PORT=$Port"
 if ($LASTEXITCODE -ne 0) { throw 'NSSM port configuration failed' }
 & $nssm set $name Start SERVICE_AUTO_START
@@ -40,7 +45,7 @@ if ($svc.Status -ne 'Running') { Start-Service $name -ErrorAction Stop }
 (Get-Service $name).WaitForStatus('Running',[TimeSpan]::FromSeconds(30))
 $ready=$false
 for($i=0;$i -lt 40;$i++){
-  try { if((Invoke-WebRequest "http://127.0.0.1:$Port/nova30/health" -TimeoutSec 2).StatusCode -eq 200){$ready=$true;break} } catch { Start-Sleep -Seconds 1 }
+  try { if((Invoke-WebRequest -UseBasicParsing "http://127.0.0.1:$Port/nova30/health" -TimeoutSec 2).StatusCode -eq 200){$ready=$true;break} } catch { Start-Sleep -Seconds 1 }
 }
 if (!$ready) { throw 'NSSM service running but commercial HTTP not ready' }
 Write-Host 'COMMERCIAL_NSSM_HTTP_READY'

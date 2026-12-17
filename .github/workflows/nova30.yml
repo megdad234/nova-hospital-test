@@ -42,13 +42,13 @@ jobs:
           if (Test-Path nova30/Build-Windows.ps1) { Set-Location nova30 }
           $ErrorActionPreference='Stop'
           $setup=(Resolve-Path 'dist/commercial-installer-candidate/NOVA-Pharmacy-30-Setup.exe').Path
-          $target=Join-Path $env:RUNNER_TEMP 'NOVA30Install'
+          $target=Join-Path $env:RUNNER_TEMP 'NOVA Pharmacy 30'
           $root=Join-Path $env:ProgramData 'NOVACommercialPharmacy30'
           $state=Join-Path $root 'license30/status.dat'
           $base='http://127.0.0.1:18793'
-          if (Test-Path $root) { throw 'Requires clean runner' }
+          if (Test-Path $root) { Get-ChildItem $root -Force; throw 'Requires clean runner' }
           function Install-Trial {
-            $p=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=$target") -Wait -PassThru
+            $p=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',('/DIR="' + $target + '"')) -Wait -PassThru
             if ($p.ExitCode) {throw 'Setup failed'}
             if ((Get-Service NOVACommercialPharmacy30Server).Status -ne 'Running') {throw 'Service failed'}
             if ((Invoke-RestMethod "$base/nova30/health").edition -ne 'nova30') {throw 'Edition mismatch'}
